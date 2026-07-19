@@ -18,6 +18,7 @@
             background-color: var(--black);
             color: var(--white);
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
         }
         header {
             background-color: var(--grey);
@@ -59,7 +60,6 @@
             padding-bottom: 10px;
             margin-top: 0;
         }
-        /* نظام الحجز المبسط */
         .form-group {
             margin-bottom: 15px;
         }
@@ -110,6 +110,8 @@
             padding-bottom: 56.25%;
             height: 0;
             overflow: hidden;
+            border-radius: 4px;
+            border: 1px solid var(--gold);
         }
         .map-container iframe {
             position: absolute;
@@ -124,12 +126,20 @@
             margin-bottom: 15px;
         }
         .lang-btn {
-            background: none;
+            background: var(--grey);
             border: 1px solid var(--gold);
             color: var(--gold);
-            padding: 5px 10px;
+            padding: 8px 15px;
             cursor: pointer;
             border-radius: 4px;
+            font-weight: bold;
+        }
+        body.ltr {
+            direction: ltr;
+            text-align: left;
+        }
+        body.ltr .lang-switch {
+            text-align: right;
         }
     </style>
 </head>
@@ -140,60 +150,140 @@
     </header>
 
     <div class="hero">
-        <h1>صالون الحلاقة الفاخر</h1>
-        <p>تجربة حلاقة ملكية بلمسة عصرية</p>
+        <h1 id="hero-title">صالون الحلاقة الفاخر</h1>
+        <p id="hero-desc">تجربة حلاقة ملكية بلمسة عصرية</p>
     </div>
 
     <div class="container">
-        <!-- تغيير اللغة -->
+        <!-- زر تغيير اللغة -->
         <div class="lang-switch">
-            <button class="lang-btn">FR / 法</button>
+            <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">FR</button>
         </div>
 
         <!-- قسم نظام الحجز -->
         <div class="section" id="booking">
-            <h2>📅 احجز موعدك / Réserver</h2>
-            <form>
+            <h2 id="booking-title">📅 احجز موعدك</h2>
+            <form onsubmit="sendBooking(event)">
                 <div class="form-group">
-                    <label>الاسم الكامل / Nom الكامل</label>
-                    <input type="text" placeholder="اسمك الكريم" required>
+                    <label id="lbl-name">الاسم الكامل</label>
+                    <input type="text" id="cust-name" placeholder="اسمك الكريم" required>
                 </div>
                 <div class="form-group">
-                    <label>الخدمة / Service</label>
-                    <select>
-                        <option>قص شعر كلاسيكي (Coupe Classique)</option>
-                        <option>العناية باللحية (Barbe)</option>
-                        <option>تنظيف البشرة الفاخر (Soin de visage)</option>
-                        <option>الباقة الكاملة (Premium Pack)</option>
+                    <label id="lbl-service">الخدمة المطلوبة</label>
+                    <select id="cust-service">
+                        <option value="قص شعر كلاسيكي (Coupe Classique)">قص شعر كلاسيكي (Coupe Classique)</option>
+                        <option value="العناية باللحية (Barbe)">العناية باللحية (Barbe)</option>
+                        <option value="تنظيف البشرة الفاخر (Soin de visage)">تنظيف البشرة الفاخر (Soin de visage)</option>
+                        <option value="الباقة الكاملة (Premium Pack)">الباقة الكاملة (Premium Pack)</option>
                     </select>
                 </div>
                 <div class="form-group">
-                    <label>التاريخ والوقت / Date & Heure</label>
-                    <input type="datetime-local" required>
+                    <label id="lbl-date">التاريخ والوقت</label>
+                    <input type="datetime-local" id="cust-date" required>
                 </div>
-                <button type="submit" class="btn-gold">تأكيد الحجز الفوري</button>
+                <button type="submit" class="btn-gold" id="btn-submit">تأكيد الحجز عبر WhatsApp</button>
             </form>
         </div>
 
-        <!-- قسم الواتساب -->
+        <!-- قسم الدعم المباشر -->
         <div class="section">
-            <h2>📱 دعم سريع عبر الواتساب</h2>
-            <p>لديك سؤال أو تفضل الحجز المباشر؟ تواصل معنا بنقرة واحدة:</p>
-            <a href="https://wa.me/212600000000?text=أريد%20حجز%20موعد" class="btn-whatsapp" target="_blank">
-                💬 راسلنا على WhatsApp
+            <h2 id="support-title">📱 اتصال مباشر</h2>
+            <p id="support-desc">لديك سؤال أو تفضل الاستفسار المباشر؟ تواصل معنا:</p>
+            <a href="https://wa.me/212631264526?text=مرحباً%20BR.YOUXS316،%20أريد%20الاستفسار%20عن%20الخدمات." class="btn-whatsapp" target="_blank">
+                💬 راسلنا مباشرة على WhatsApp
             </a>
         </div>
 
         <!-- قسم الخريطة -->
         <div class="section">
-            <h2>🗺️ موقع الصالون / Localisation</h2>
-            <p>تفضل بزيارتنا في صالوننا الفاخر:</p>
+            <h2 id="map-title">🗺️ موقع الصالون</h2>
+            <p id="map-desc">تفضل بزيارتنا في صالوننا الفاخر بالرباط/سلا:</p>
             <div class="map-container">
-                <!-- هنا يمكنك وضع رابط إطار الخريطة الخاص بصالونك من Google Maps -->
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3306.877848419614!2d-6.840000!3d34.030000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda76b6d80dffffff%3A0x123456789abcdef!2sRabat%20Sal%C3%A9!5e0!3m2!1sar!2sma!4v1700000000000!5m2!1sar!2sma" allowfullscreen="" loading="lazy"></iframe>
+                <!-- موقع الصالون الحقيقي على الخريطة -->
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3306.495286595561!2d-6.8118000!3d34.0312000!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xda76b004c555555%3A0x6b4bf2fde2a45d04!2sSal%C3%A9!5e0!3m2!1sar!2ma!4v1700000000000!5m2!1sar!2ma" allowfullscreen="" loading="lazy"></iframe>
             </div>
         </div>
     </div>
 
+    <script>
+        let currentLang = 'ar';
+        const translations = {
+            ar: {
+                heroTitle: "صالون الحلاقة الفاخر",
+                heroDesc: "تجربة حلاقة ملكية بلمسة عصرية",
+                bookingTitle: "📅 احجز موعدك",
+                lblName: "الاسم الكامل",
+                lblService: "الخدمة المطلوبة",
+                lblDate: "التاريخ والوقت",
+                btnSubmit: "تأكيد الحجز عبر WhatsApp",
+                supportTitle: "📱 اتصال مباشر",
+                supportDesc: "لديك سؤال أو تفضل الاستفسار المباشر؟ تواصل معنا:",
+                mapTitle: "🗺️ موقع الصالون",
+                mapDesc: "تفضل بزيارتنا في صالوننا الفاخر بالرباط/سلا:",
+                langBtn: "FR"
+            },
+            fr: {
+                heroTitle: "Barber Shop de Luxe",
+                heroDesc: "Une expérience royale avec une touche moderne",
+                bookingTitle: "📅 Réserver un rendez-vous",
+                lblName: "Nom Complet",
+                lblService: "Service Demandé",
+                lblDate: "Date et Heure",
+                btnSubmit: "Confirmer via WhatsApp",
+                supportTitle: "📱 Contact Direct",
+                supportDesc: "Vous avez une question? Contactez-nous directement:",
+                mapTitle: "🗺️ Localisation",
+                mapDesc: "Visitez notre salon de luxe à Rabat/Salé:",
+                langBtn: "AR"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'fr' : 'ar';
+            const data = translations[currentLang];
+            
+            document.getElementById('hero-title').innerText = data.heroTitle;
+            document.getElementById('hero-desc').innerText = data.heroDesc;
+            document.getElementById('booking-title').innerText = data.bookingTitle;
+            document.getElementById('lbl-name').innerText = data.lblName;
+            document.getElementById('lbl-service').innerText = data.lblService;
+            document.getElementById('lbl-date').innerText = data.lblDate;
+            document.getElementById('btn-submit').innerText = data.btnSubmit;
+            document.getElementById('support-title').innerText = data.supportTitle;
+            document.getElementById('support-desc').innerText = data.supportDesc;
+            document.getElementById('map-title').innerText = data.mapTitle;
+            document.getElementById('map-desc').innerText = data.mapDesc;
+            document.getElementById('langBtn').innerText = data.langBtn;
+
+            if (currentLang === 'fr') {
+                document.body.classList.add('ltr');
+                document.documentElement.setAttribute('dir', 'ltr');
+                document.documentElement.setAttribute('lang', 'fr');
+            } else {
+                document.body.classList.remove('ltr');
+                document.documentElement.setAttribute('dir', 'rtl');
+                document.documentElement.setAttribute('lang', 'ar');
+            }
+        }
+
+        function sendBooking(event) {
+            event.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            const service = document.getElementById('cust-service').value;
+            const dateInput = document.getElementById('cust-date').value;
+            
+            const formattedDate = dateInput.replace("T", "  الوقت: ");
+            const phoneNumber = "212631264526";
+            
+            let message = `💈 *طلب حجز جديد - BR.YOUXS316* 💈\n\n`;
+            message += `👤 *الزبون:* ${name}\n`;
+            message += `✂️ *الخدمة:* ${service}\n`;
+            message += `📅 *التاريخ:* ${formattedDate}\n\n`;
+            message += `الرجاء تأكيد الحجز الموعد وشكراً لكم!`;
+            
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
 </body>
 </html>
